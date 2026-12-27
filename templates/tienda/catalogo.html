@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo | FerreTienda</title>
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" id="buscador" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <!-- Filtros: los maneja buscador.js -->
+      <section class="tarjeta filtros">
+        <h1>Productos</h1>
+        <label>
+          Categoría
+          <select class="filtro" data-campo="categoria">
+            <option value="">Todas</option>
+            <option>Herramientas manuales</option>
+            <option>Herramientas eléctricas</option>
+            <option>Pinturas</option>
+            <option>Construcción</option>
+            <option>Electricidad</option>
+            <option>Plomería</option>
+          </select>
+        </label>
+        <label>
+          Marca
+          <select class="filtro" data-campo="marca">
+            <option value="">Todas</option>
+            <option>Andina</option>
+            <option>ColorPro</option>
+            <option>ToolMax</option>
+            <option>Volta</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" class="filtro" data-campo="oferta" value="si">
+          Solo ofertas
+        </label>
+      </section>
+
+      <section class="productos">
+        <article class="producto filtrable" data-categoria="Herramientas manuales" data-marca="ToolMax" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/martillo.svg" alt="Martillo de uña 16 oz">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">ToolMax</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Martillo de uña 16 oz</a>
+            <span class="precio">$12.50</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="1"
+              data-nombre="Martillo de uña 16 oz"
+              data-precio="12.50"
+              data-stock="38"
+              data-imagen="../../statics/img/martillo.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Herramientas eléctricas" data-marca="Volta" data-oferta="si">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/taladro.svg" alt='Taladro percutor 1/2" 650 W'>
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Volta</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Taladro percutor 1/2" 650 W</a>
+            <span class="descuento">−20 %</span>
+            <span class="precio-anterior">Antes $74.99</span>
+            <span class="precio">$59.99</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="2"
+              data-nombre='Taladro percutor 1/2" 650 W'
+              data-precio="59.99"
+              data-stock="14"
+              data-imagen="../../statics/img/taladro.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Pinturas" data-marca="ColorPro" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/pintura.svg" alt="Pintura látex blanca 1 galón">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">ColorPro</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Pintura látex blanca 1 galón</a>
+            <span class="precio">$18.90</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="3"
+              data-nombre="Pintura látex blanca 1 galón"
+              data-precio="18.90"
+              data-stock="56"
+              data-imagen="../../statics/img/pintura.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Construcción" data-marca="Andina" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/cemento.svg" alt="Cemento gris 50 kg">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Andina</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Cemento gris 50 kg</a>
+            <span class="precio">$8.25</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="4"
+              data-nombre="Cemento gris 50 kg"
+              data-precio="8.25"
+              data-stock="190"
+              data-imagen="../../statics/img/cemento.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Herramientas manuales" data-marca="ToolMax" data-oferta="si">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/destornillador.svg" alt="Juego de destornilladores 6 piezas">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">ToolMax</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Juego de destornilladores 6 piezas</a>
+            <span class="descuento">−15 %</span>
+            <span class="precio-anterior">Antes $14.00</span>
+            <span class="precio">$11.90</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="5"
+              data-nombre="Juego de destornilladores 6 piezas"
+              data-precio="11.90"
+              data-stock="25"
+              data-imagen="../../statics/img/destornillador.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Electricidad" data-marca="Volta" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/cable.svg" alt="Cable eléctrico #12 AWG (metro)">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Volta</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Cable eléctrico #12 AWG (metro)</a>
+            <span class="precio">$0.85</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="6"
+              data-nombre="Cable eléctrico #12 AWG (metro)"
+              data-precio="0.85"
+              data-stock="480"
+              data-imagen="../../statics/img/cable.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Electricidad" data-marca="Volta" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/foco.svg" alt="Foco LED 9 W luz blanca">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Volta</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Foco LED 9 W luz blanca</a>
+            <span class="precio">$2.25</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="7"
+              data-nombre="Foco LED 9 W luz blanca"
+              data-precio="2.25"
+              data-stock="116"
+              data-imagen="../../statics/img/foco.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Herramientas manuales" data-marca="ToolMax" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/llave.svg" alt='Llave ajustable 10"'>
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">ToolMax</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Llave ajustable 10"</a>
+            <span class="precio">$13.75</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="8"
+              data-nombre='Llave ajustable 10"'
+              data-precio="13.75"
+              data-stock="18"
+              data-imagen="../../statics/img/llave.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Plomería" data-marca="Andina" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/tubo.svg" alt='Tubo PVC 1/2" x 6 m'>
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Andina</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Tubo PVC 1/2" x 6 m</a>
+            <span class="precio">$4.60</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="9"
+              data-nombre='Tubo PVC 1/2" x 6 m'
+              data-precio="4.60"
+              data-stock="80"
+              data-imagen="../../statics/img/tubo.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Construcción" data-marca="Andina" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/clavos.svg" alt='Clavos de acero 2" (libra)'>
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Andina</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Clavos de acero 2" (libra)</a>
+            <span class="precio">$1.50</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="10"
+              data-nombre='Clavos de acero 2" (libra)'
+              data-precio="1.50"
+              data-stock="150"
+              data-imagen="../../statics/img/clavos.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Pinturas" data-marca="ColorPro" data-oferta="si">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/rodillo.svg" alt='Rodillo para pintar 9"'>
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">ColorPro</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Rodillo para pintar 9"</a>
+            <span class="descuento">−10 %</span>
+            <span class="precio-anterior">Antes $6.00</span>
+            <span class="precio">$5.40</span>
+            <span class="disponible">Disponible</span>
+            <button type="submit"
+              class="boton boton-comprar agregar"
+              data-id="11"
+              data-nombre='Rodillo para pintar 9"'
+              data-precio="5.40"
+              data-stock="35"
+              data-imagen="../../statics/img/rodillo.svg"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+        <article class="producto filtrable" data-categoria="Plomería" data-marca="Andina" data-oferta="no">
+          <a class="producto-foto" href="../modulo4_tienda/producto.html">
+            <img src="../../statics/img/grifo.svg" alt="Grifo para lavamanos">
+          </a>
+          <div class="producto-datos">
+            <span class="producto-marca">Andina</span>
+            <a class="producto-nombre" href="../modulo4_tienda/producto.html">Grifo para lavamanos</a>
+            <span class="precio">$22.00</span>
+            <span class="agotado">Agotado</span>
+            <button type="submit" class="boton" disabled>Sin stock</button>
+          </div>
+        </article>
+      </section>
+      <p class="tarjeta" id="sin-resultados" hidden>No encontramos productos con esos filtros.</p>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+  </body>
+</html>

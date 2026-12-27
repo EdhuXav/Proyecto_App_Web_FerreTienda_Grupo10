@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis compras | FerreTienda</title>
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <h1>Mis compras</h1>
+      <section class="tarjeta">
+        <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 1">
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Fecha</th>
+                <th>Entrega</th>
+                <th class="numero">Total</th>
+                <th>Estado</th>
+                <th><span class="solo-lector">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PED-1045</td>
+                <td>26/12/2026</td>
+                <td>Envío a domicilio</td>
+                <td class="numero">$43.90</td>
+                <td><span class="etiqueta etiqueta-amarilla">Preparando</span></td>
+                <td><a href="detalle_pedido.html">Ver detalle</a></td>
+              </tr>
+              <tr>
+                <td>PED-1039</td>
+                <td>20/12/2026</td>
+                <td>Envío a domicilio</td>
+                <td class="numero">$48.60</td>
+                <td><span class="etiqueta etiqueta-verde">Entregado</span></td>
+                <td><a href="detalle_pedido.html">Ver detalle</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+  </body>
+</html>

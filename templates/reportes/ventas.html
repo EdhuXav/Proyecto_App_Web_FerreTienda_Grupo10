@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de ventas | FerreTienda</title>
+  </head>
+  <body>
+    <div class="panel">
+      <!-- Menú lateral izquierdo -->
+      <aside class="menu">
+        <a class="menu-logo" href="../modulo6_reportes/dashboard.html">FerreTienda</a>
+        <input type="checkbox" class="abrir-menu" id="abrir-menu">
+        <label class="boton-menu" for="abrir-menu">Menú</label>
+        <nav>
+          <a href="../modulo6_reportes/dashboard.html">Dashboard</a>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Usuarios y configuración</summary>
+            <a href="../modulo1_usuarios/usuarios.html">Usuarios</a>
+            <a href="../modulo1_usuarios/sucursales.html">Sucursales y bodegas</a>
+            <a href="../modulo1_usuarios/iva.html">Tipos de IVA</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Productos y ofertas</summary>
+            <a href="../modulo2_productos/productos.html">Productos</a>
+            <a href="../modulo2_productos/categorias_marcas.html">Categorías y marcas</a>
+            <a href="../modulo2_productos/ofertas.html">Ofertas</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Inventario y compras</summary>
+            <a href="../modulo3_inventario/stock.html">Stock</a>
+            <a href="../modulo3_inventario/kardex.html">Kardex</a>
+            <a href="../modulo3_inventario/movimientos.html">Ingresos, egresos y ajustes</a>
+            <a href="../modulo3_inventario/transferencias.html">Transferencias</a>
+            <a href="../modulo3_inventario/compras.html">Compras</a>
+            <a href="../modulo3_inventario/proveedores.html">Proveedores (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Pedidos online</summary>
+            <a href="../modulo4_tienda/pedidos.html">Pedidos</a>
+            <a href="../modulo4_tienda/pagos_transferencia.html">Confirmar pagos (solo Administrador)</a>
+            <a href="../modulo4_tienda/zonas_envio.html">Zonas de envío (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Vendedor -->
+          <details>
+            <summary>Ventas</summary>
+            <a href="../modulo5_ventas/registrar_venta.html">Registrar venta</a>
+            <a href="../modulo5_ventas/historial_ventas.html">Historial de ventas</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details open>
+            <summary>Reportes</summary>
+            <a class="activo" aria-current="page" href="../modulo6_reportes/ventas.html">Ventas</a>
+            <a href="../modulo6_reportes/utilidad.html">Utilidad y rotación</a>
+            <a href="../modulo6_reportes/inventario_iva.html">Inventario e IVA</a>
+            <a href="../modulo6_reportes/proyeccion.html">Proyección</a>
+          </details>
+
+          <a href="../modulo4_tienda/inicio.html">Ver tienda</a>
+          <a href="../modulo1_usuarios/login.html">Cerrar sesión</a>
+        </nav>
+      </aside>
+
+      <!-- Contenido de la página -->
+      <div class="contenido">
+        <header class="barra-superior">
+          <h1>Reporte de ventas</h1>
+          <span class="ayuda">Administrador</span>
+        </header>
+        <main>
+          <section class="tarjeta">
+            <form class="formulario">
+              <label>
+                Desde
+                <input type="date" name="desde" value="2026-12-01">
+              </label>
+              <label>
+                Hasta
+                <input type="date" name="hasta" value="2026-12-26">
+              </label>
+              <label>
+                Sucursal
+                <select name="sucursal">
+                  <option>Todas</option>
+                  <option>Matriz</option>
+                  <option>Norte</option>
+                </select>
+              </label>
+              <label>
+                Canal
+                <select name="canal">
+                  <option>Todos</option>
+                  <option>Física</option>
+                  <option>Online</option>
+                </select>
+              </label>
+              <label>
+                Producto
+                <select name="producto">
+                  <option>Todos</option>
+                  <option>Martillo de uña 16 oz</option>
+                  <option>Taladro percutor 1/2" 650 W</option>
+                  <option>Pintura látex blanca 1 galón</option>
+                  <option>Cemento gris 50 kg</option>
+                  <option>Juego de destornilladores 6 piezas</option>
+                  <option>Cable eléctrico #12 AWG (metro)</option>
+                  <option>Foco LED 9 W luz blanca</option>
+                  <option>Llave ajustable 10"</option>
+                  <option>Tubo PVC 1/2" x 6 m</option>
+                  <option>Clavos de acero 2" (libra)</option>
+                  <option>Rodillo para pintar 9"</option>
+                  <option>Grifo para lavamanos</option>
+                </select>
+              </label>
+              <label>
+                Vendedor
+                <select name="vendedor">
+                  <option>Todos</option>
+                  <option>Luis Mora</option>
+                  <option>Rosa Vega</option>
+                </select>
+              </label>
+              <div class="completo acciones">
+                <button type="submit" class="boton">Consultar</button>
+                <button type="button" class="boton boton-claro">Exportar a PDF</button>
+                <button type="button" class="boton boton-claro">Exportar a Excel</button>
+              </div>
+            </form>
+          </section>
+          <div class="mitades">
+            <section class="tarjeta">
+              <h2>Por sucursal y canal</h2>
+              <div class="barra-fila" title="Matriz · Física: $4,820.50">
+                <span>Matriz · Física</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$4,820.50</span>
+              </div>
+              <div class="barra-fila" title="Norte · Física: $2,310.25">
+                <span>Norte · Física</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$2,310.25</span>
+              </div>
+              <div class="barra-fila" title="Online: $1,645.75">
+                <span>Online</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$1,645.75</span>
+              </div>
+              <p><strong>Total: $8,776.50</strong></p>
+            </section>
+            <section class="tarjeta">
+              <h2>Por vendedor</h2>
+              <div class="barra-fila" title="Luis Mora: $4,820.50">
+                <span>Luis Mora</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$4,820.50</span>
+              </div>
+              <div class="barra-fila" title="Rosa Vega: $2,310.25">
+                <span>Rosa Vega</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$2,310.25</span>
+              </div>
+              <div class="barra-fila" title="Tienda online: $1,645.75">
+                <span>Tienda online</span>
+                <div><div class="barra"></div></div>
+                <span class="numero">$1,645.75</span>
+              </div>
+              <p><strong>Total: $8,776.50</strong></p>
+            </section>
+          </div>
+          <section class="tarjeta">
+            <h2>Por producto</h2>
+            <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 1">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th class="numero">Unidades</th>
+                    <th class="numero">Ventas</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cemento gris 50 kg</td>
+                    <td class="numero">310</td>
+                    <td class="numero">$2,557.50</td>
+                  </tr>
+                  <tr>
+                    <td>Pintura látex blanca 1 galón</td>
+                    <td class="numero">95</td>
+                    <td class="numero">$1,795.50</td>
+                  </tr>
+                  <tr>
+                    <td>Taladro percutor 1/2" 650 W</td>
+                    <td class="numero">28</td>
+                    <td class="numero">$1,679.72</td>
+                  </tr>
+                  <tr>
+                    <td>Martillo de uña 16 oz</td>
+                    <td class="numero">64</td>
+                    <td class="numero">$800.00</td>
+                  </tr>
+                  <tr>
+                    <td>Cable eléctrico #12 AWG (metro)</td>
+                    <td class="numero">900</td>
+                    <td class="numero">$765.00</td>
+                  </tr>
+                  <tr>
+                    <td>Foco LED 9 W luz blanca</td>
+                    <td class="numero">130</td>
+                    <td class="numero">$292.50</td>
+                  </tr>
+                  <tr>
+                    <td>Rodillo para pintar 9"</td>
+                    <td class="numero">42</td>
+                    <td class="numero">$226.80</td>
+                  </tr>
+                  <tr>
+                    <td>Otros productos</td>
+                    <td class="numero"></td>
+                    <td class="numero">$659.48</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total</strong></td>
+                    <td class="numero"></td>
+                    <td class="numero"><strong>$8,776.50</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

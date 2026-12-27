@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega y pago | FerreTienda</title>
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <h1>Entrega y pago</h1>
+      <form class="con-resumen" id="formulario-pago" action="compra_exitosa.html" method="post">
+        <div>
+          <section class="tarjeta">
+            <h2>1. ¿Cómo quieres recibir tu compra?</h2>
+            <label class="opcion">
+              <input type="radio" name="entrega" value="domicilio" id="domicilio" checked>
+              Envío a domicilio
+              <span class="ayuda">El costo depende de tu zona</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="entrega" value="retiro" id="retiro">
+              Retiro en sucursal
+              <span class="ayuda">Sin costo</span>
+            </label>
+            <div class="formulario solo-domicilio">
+              <label>
+                Zona
+                <select name="zona" id="zona">
+                  <option data-costo="2.5" data-gratis="40">Centro</option>
+                  <option data-costo="3" data-gratis="50">Norte</option>
+                  <option data-costo="4.5" data-gratis="80">Valle</option>
+                </select>
+              </label>
+              <label>
+                Dirección
+                <select name="direccion">
+                  <option>Casa: Av. Principal 123 y Calle 4</option>
+                  <option>Trabajo: Calle Los Pinos 45</option>
+                </select>
+              </label>
+              <p class="completo"><a href="../modulo1_usuarios/mi_cuenta.html">Agregar otra dirección</a></p>
+            </div>
+            <div class="solo-retiro">
+              <label>
+                Sucursal
+                <select name="sucursal">
+                  <option>Matriz</option>
+                  <option>Norte</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <section class="tarjeta">
+            <h2>2. ¿Cómo quieres pagar?</h2>
+            <label class="opcion">
+              <input type="radio" name="pago" value="pasarela" id="pasarela" checked>
+              Pago en línea
+              <span class="ayuda">Te llevaremos a la pasarela (modo de prueba). Aquí no pedimos datos de tarjeta.</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="pago" value="transferencia" id="transferencia">
+              Transferencia bancaria
+              <span class="ayuda">Confirmaremos tu pago antes de preparar el pedido</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" name="pago" value="contra_entrega" id="contra_entrega">
+              Pago contra entrega
+              <span class="ayuda">Pagas al recibir tu pedido</span>
+            </label>
+            <div class="formulario solo-transferencia">
+              <label>
+                Número de comprobante
+                <input type="text" name="comprobante">
+              </label>
+              <label>
+                Foto del comprobante
+                <input type="file" name="archivo_comprobante" accept="image/*">
+              </label>
+            </div>
+          </section>
+        </div>
+        <aside class="tarjeta">
+          <h2>Resumen</h2>
+          <p class="linea-resumen">
+            <span>Productos</span>
+            <span id="subtotal">$0.00</span>
+          </p>
+          <p class="linea-resumen">
+            <span>Envío</span>
+            <span id="envio">$0.00</span>
+          </p>
+          <p class="linea-resumen linea-total">
+            <span>Total</span>
+            <span id="total">$0.00</span>
+          </p>
+          <button type="submit" class="boton boton-comprar boton-ancho" id="boton-continuar">Confirmar pedido</button>
+          <a href="carrito.html">Volver al carrito</a>
+        </aside>
+      </form>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+  </body>
+</html>

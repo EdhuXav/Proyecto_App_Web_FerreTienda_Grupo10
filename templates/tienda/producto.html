@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taladro percutor 1/2&quot; 650 W | FerreTienda</title>
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <p><a href="catalogo.html">Volver al catálogo</a></p>
+      <br>
+      <section class="tarjeta detalle">
+        <div>
+          <span class="ayuda">Volta · Código P-002</span>
+          <h1>Taladro percutor 1/2" 650 W</h1>
+          <span class="precio-anterior">$74.99</span>
+          <p>
+            <span class="precio">$59.99</span>
+            <span class="descuento">−20 %</span>
+          </p>
+          <p class="ayuda">Precio final con IVA. Oferta válida hasta el 31/12/2026.</p>
+          <br>
+          <h2>Características</h2>
+          <ul class="lista">
+            <li>Potencia: 650 W</li>
+            <li>Mandril: 1/2 pulgada</li>
+            <li>Función percutora para concreto</li>
+            <li>Color: naranja</li>
+          </ul>
+          <div class="caja-compra">
+            <h2>Disponibilidad</h2>
+            <p>
+              Matriz:
+              <span class="disponible">Disponible</span>
+            </p>
+            <p>
+              Norte:
+              <span class="disponible">Disponible</span>
+            </p>
+            <label>
+              Cantidad
+              <input type="number" id="cantidad" value="1" min="1" max="14">
+            </label>
+            <button type="submit"
+              class="boton boton-comprar boton-ancho agregar"
+              data-id="2"
+              data-nombre='Taladro percutor 1/2" 650 W'
+              data-precio="59.99"
+              data-stock="14"
+              data-imagen="../../statics/img/taladro.svg"
+            >
+              Agregar al carrito
+            </button>
+            <a class="boton boton-claro boton-ancho" href="carrito.html">Ver carrito</a>
+          </div>
+        </div>
+        <img class="detalle-foto" src="../../statics/img/taladro.svg" alt='Taladro percutor 1/2" 650 W'>
+      </section>
+      <section class="tarjeta">
+        <h2>Descripción</h2>
+        <p>Taladro percutor para perforar madera, metal y concreto. Incluye mango lateral y tope de profundidad.</p>
+      </section>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+  </body>
+</html>

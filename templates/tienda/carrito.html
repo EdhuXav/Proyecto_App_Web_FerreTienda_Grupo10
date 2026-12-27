@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | FerreTienda</title>
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <h1>Tu carrito</h1>
+      <div class="con-resumen">
+        <!-- carrito.js escribe aquí los productos -->
+        <section class="tarjeta" id="lista-carrito"></section>
+        <aside class="tarjeta">
+          <h2>Resumen de compra</h2>
+          <p class="linea-resumen">
+            <span>Productos</span>
+            <span id="subtotal">$0.00</span>
+          </p>
+          <p class="ayuda">El costo de envío se calcula en el siguiente paso.</p>
+          <br>
+          <form action="pago.html">
+            <button type="submit" class="boton boton-comprar boton-ancho" id="boton-continuar">Continuar compra</button>
+          </form>
+          <a href="catalogo.html">Seguir comprando</a>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+  </body>
+</html>
