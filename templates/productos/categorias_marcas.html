@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías y marcas | FerreTienda</title>
+  </head>
+  <body>
+    <div class="panel">
+      <!-- Menú lateral izquierdo -->
+      <aside class="menu">
+        <a class="menu-logo" href="../modulo6_reportes/dashboard.html">FerreTienda</a>
+        <input type="checkbox" class="abrir-menu" id="abrir-menu">
+        <label class="boton-menu" for="abrir-menu">Menú</label>
+        <nav>
+          <a href="../modulo6_reportes/dashboard.html">Dashboard</a>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Usuarios y configuración</summary>
+            <a href="../modulo1_usuarios/usuarios.html">Usuarios</a>
+            <a href="../modulo1_usuarios/sucursales.html">Sucursales y bodegas</a>
+            <a href="../modulo1_usuarios/iva.html">Tipos de IVA</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details open>
+            <summary>Productos y ofertas</summary>
+            <a href="../modulo2_productos/productos.html">Productos</a>
+            <a class="activo" aria-current="page" href="../modulo2_productos/categorias_marcas.html">Categorías y marcas</a>
+            <a href="../modulo2_productos/ofertas.html">Ofertas</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Inventario y compras</summary>
+            <a href="../modulo3_inventario/stock.html">Stock</a>
+            <a href="../modulo3_inventario/kardex.html">Kardex</a>
+            <a href="../modulo3_inventario/movimientos.html">Ingresos, egresos y ajustes</a>
+            <a href="../modulo3_inventario/transferencias.html">Transferencias</a>
+            <a href="../modulo3_inventario/compras.html">Compras</a>
+            <a href="../modulo3_inventario/proveedores.html">Proveedores (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Pedidos online</summary>
+            <a href="../modulo4_tienda/pedidos.html">Pedidos</a>
+            <a href="../modulo4_tienda/pagos_transferencia.html">Confirmar pagos (solo Administrador)</a>
+            <a href="../modulo4_tienda/zonas_envio.html">Zonas de envío (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Vendedor -->
+          <details>
+            <summary>Ventas</summary>
+            <a href="../modulo5_ventas/registrar_venta.html">Registrar venta</a>
+            <a href="../modulo5_ventas/historial_ventas.html">Historial de ventas</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Reportes</summary>
+            <a href="../modulo6_reportes/ventas.html">Ventas</a>
+            <a href="../modulo6_reportes/utilidad.html">Utilidad y rotación</a>
+            <a href="../modulo6_reportes/inventario_iva.html">Inventario e IVA</a>
+            <a href="../modulo6_reportes/proyeccion.html">Proyección</a>
+          </details>
+
+          <a href="../modulo4_tienda/inicio.html">Ver tienda</a>
+          <a href="../modulo1_usuarios/login.html">Cerrar sesión</a>
+        </nav>
+      </aside>
+
+      <!-- Contenido de la página -->
+      <div class="contenido">
+        <header class="barra-superior">
+          <h1>Categorías y marcas</h1>
+          <span class="ayuda">Administrador</span>
+        </header>
+        <main>
+          <div class="mitades">
+            <div>
+              <section class="tarjeta">
+                <h2>Categorías</h2>
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 1">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th class="numero">Productos</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Herramientas manuales</td>
+                        <td class="numero">3</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Herramientas eléctricas</td>
+                        <td class="numero">1</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Pinturas</td>
+                        <td class="numero">2</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Construcción</td>
+                        <td class="numero">2</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Electricidad</td>
+                        <td class="numero">2</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Plomería</td>
+                        <td class="numero">2</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-categoria">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="tarjeta" id="formulario-categoria">
+                <h2>Crear o editar categoría</h2>
+                <form class="formulario" method="post">
+                  <div class="completo">
+                    <label>
+                      Nombre
+                      <input type="text" name="nombre" required>
+                    </label>
+                  </div>
+                  <div class="completo acciones">
+                    <button type="submit" class="boton">Guardar</button>
+                    <button type="reset" class="boton boton-claro">Limpiar</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+            <div>
+              <section class="tarjeta">
+                <h2>Marcas</h2>
+                <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 2">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th class="numero">Productos</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Andina</td>
+                        <td class="numero">4</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-marca">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>ColorPro</td>
+                        <td class="numero">2</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-marca">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>ToolMax</td>
+                        <td class="numero">3</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-marca">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Volta</td>
+                        <td class="numero">3</td>
+                        <td>
+                          <div class="acciones">
+                            <a class="boton boton-claro boton-chico" href="#formulario-marca">Editar</a>
+                            <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="tarjeta" id="formulario-marca">
+                <h2>Crear o editar marca</h2>
+                <form class="formulario" method="post">
+                  <div class="completo">
+                    <label>
+                      Nombre
+                      <input type="text" name="nombre" required>
+                    </label>
+                  </div>
+                  <div class="completo acciones">
+                    <button type="submit" class="boton">Guardar</button>
+                    <button type="reset" class="boton boton-claro">Limpiar</button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
