@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencias entre bodegas | FerreTienda</title>
+  </head>
+  <body>
+    <div class="panel">
+      <!-- Menú lateral izquierdo -->
+      <aside class="menu">
+        <a class="menu-logo" href="../modulo6_reportes/dashboard.html">FerreTienda</a>
+        <input type="checkbox" class="abrir-menu" id="abrir-menu">
+        <label class="boton-menu" for="abrir-menu">Menú</label>
+        <nav>
+          <a href="../modulo6_reportes/dashboard.html">Dashboard</a>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Usuarios y configuración</summary>
+            <a href="../modulo1_usuarios/usuarios.html">Usuarios</a>
+            <a href="../modulo1_usuarios/sucursales.html">Sucursales y bodegas</a>
+            <a href="../modulo1_usuarios/iva.html">Tipos de IVA</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Productos y ofertas</summary>
+            <a href="../modulo2_productos/productos.html">Productos</a>
+            <a href="../modulo2_productos/categorias_marcas.html">Categorías y marcas</a>
+            <a href="../modulo2_productos/ofertas.html">Ofertas</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details open>
+            <summary>Inventario y compras</summary>
+            <a href="../modulo3_inventario/stock.html">Stock</a>
+            <a href="../modulo3_inventario/kardex.html">Kardex</a>
+            <a href="../modulo3_inventario/movimientos.html">Ingresos, egresos y ajustes</a>
+            <a class="activo" aria-current="page" href="../modulo3_inventario/transferencias.html">Transferencias</a>
+            <a href="../modulo3_inventario/compras.html">Compras</a>
+            <a href="../modulo3_inventario/proveedores.html">Proveedores (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Pedidos online</summary>
+            <a href="../modulo4_tienda/pedidos.html">Pedidos</a>
+            <a href="../modulo4_tienda/pagos_transferencia.html">Confirmar pagos (solo Administrador)</a>
+            <a href="../modulo4_tienda/zonas_envio.html">Zonas de envío (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Vendedor -->
+          <details>
+            <summary>Ventas</summary>
+            <a href="../modulo5_ventas/registrar_venta.html">Registrar venta</a>
+            <a href="../modulo5_ventas/historial_ventas.html">Historial de ventas</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Reportes</summary>
+            <a href="../modulo6_reportes/ventas.html">Ventas</a>
+            <a href="../modulo6_reportes/utilidad.html">Utilidad y rotación</a>
+            <a href="../modulo6_reportes/inventario_iva.html">Inventario e IVA</a>
+            <a href="../modulo6_reportes/proyeccion.html">Proyección</a>
+          </details>
+
+          <a href="../modulo4_tienda/inicio.html">Ver tienda</a>
+          <a href="../modulo1_usuarios/login.html">Cerrar sesión</a>
+        </nav>
+      </aside>
+
+      <!-- Contenido de la página -->
+      <div class="contenido">
+        <header class="barra-superior">
+          <h1>Transferencias entre bodegas</h1>
+          <span class="ayuda">Administrador</span>
+        </header>
+        <main>
+          <section class="tarjeta" id="formulario">
+            <h2>Enviar transferencia</h2>
+            <form class="formulario" method="post">
+              <label>
+                Bodega de origen
+                <select name="origen">
+                  <option>Bodega Matriz</option>
+                  <option>Bodega Norte</option>
+                </select>
+              </label>
+              <label>
+                Bodega de destino
+                <select name="destino">
+                  <option>Bodega Norte</option>
+                  <option>Bodega Matriz</option>
+                </select>
+              </label>
+              <label>
+                Producto
+                <select name="producto">
+                  <option>Martillo de uña 16 oz</option>
+                  <option>Taladro percutor 1/2" 650 W</option>
+                  <option>Pintura látex blanca 1 galón</option>
+                  <option>Cemento gris 50 kg</option>
+                  <option>Juego de destornilladores 6 piezas</option>
+                  <option>Cable eléctrico #12 AWG (metro)</option>
+                  <option>Foco LED 9 W luz blanca</option>
+                  <option>Llave ajustable 10"</option>
+                  <option>Tubo PVC 1/2" x 6 m</option>
+                  <option>Clavos de acero 2" (libra)</option>
+                  <option>Rodillo para pintar 9"</option>
+                  <option>Grifo para lavamanos</option>
+                </select>
+              </label>
+              <label>
+                Cantidad
+                <input type="number" name="cantidad" min="0.01" step="0.01" required>
+              </label>
+              <div class="completo acciones">
+                <button type="submit" class="boton">Enviar</button>
+                <button type="reset" class="boton boton-claro">Limpiar</button>
+              </div>
+            </form>
+          </section>
+          <section class="tarjeta">
+            <h2>Transferencias</h2>
+            <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 1">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Número</th>
+                    <th>Fecha</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Producto</th>
+                    <th class="numero">Cantidad</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>T-0009</td>
+                    <td>24/12/2026</td>
+                    <td>Bodega Norte</td>
+                    <td>Bodega Matriz</td>
+                    <td>Llave ajustable 10"</td>
+                    <td class="numero">6</td>
+                    <td><span class="etiqueta etiqueta-azul">Enviada</span></td>
+                    <td><button type="button" class="boton boton-chico">Confirmar recepción</button></td>
+                  </tr>
+                  <tr>
+                    <td>T-0008</td>
+                    <td>12/12/2026</td>
+                    <td>Bodega Matriz</td>
+                    <td>Bodega Norte</td>
+                    <td>Martillo de uña 16 oz</td>
+                    <td class="numero">5</td>
+                    <td><span class="etiqueta etiqueta-verde">Recibida</span></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
