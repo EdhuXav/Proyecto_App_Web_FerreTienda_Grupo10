@@ -1,0 +1,348 @@
+/* ESTILOS DEL PANEL ADMINISTRATIVO
+   Mobile-first: las reglas base son para celular y los @media (min-width) amplían */
+
+.panel {
+  display: block;
+  min-height: 100vh;
+}
+
+/* ---------- Menú lateral ---------- */
+/* Se queda fijo mientras se baja por la página */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-height: 100vh;
+  overflow-y: auto;
+  background: var(--marino);
+  color: white;
+  padding: 10px 0;
+}
+
+/* La casilla y el botón "Menú" solo se usan en pantallas pequeñas.
+   La casilla es invisible, pero se puede usar con el teclado */
+.abrir-menu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.boton-menu {
+  display: block;
+  margin-right: 14px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--naranja);
+  color: var(--marino);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.abrir-menu:focus-visible + .boton-menu {
+  outline: 3px solid white;
+}
+
+.menu nav {
+  display: none;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.abrir-menu:checked ~ nav {
+  display: block;
+}
+
+.menu .menu-logo {
+  display: block;
+  padding: 0 14px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--naranja);
+}
+
+.menu a {
+  display: block;
+  color: white;
+}
+
+.menu nav a {
+  padding: 9px 20px 9px 32px;
+  font-size: 14px;
+}
+
+.menu nav a:hover {
+  background: var(--pizarra);
+  text-decoration: none;
+}
+
+.menu nav a.activo {
+  background: var(--naranja);
+  color: var(--marino);
+  font-weight: bold;
+}
+
+.menu nav > a {
+  padding-left: 20px;
+}
+
+.menu summary {
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu summary:hover {
+  background: var(--pizarra);
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+  min-width: 0;
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: white;
+  border-bottom: 3px solid var(--naranja);
+}
+
+.barra-superior h1 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.contenido main {
+  width: 100%;
+  padding: 14px;
+}
+
+/* Tabla a la izquierda y formulario a la derecha */
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.mitades {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+/* Permite que las tablas anchas se deslicen dentro de su tarjeta */
+.dos-columnas > *,
+.mitades > * {
+  min-width: 0;
+}
+
+/* En estas columnas angostas los formularios van en una sola fila */
+.dos-columnas .formulario {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Buscador, filtros y botones encima de una tabla */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.herramientas label {
+  flex: 1 1 100%;
+  min-width: 150px;
+}
+
+/* ---------- Indicadores ---------- */
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+
+.indicadores .valor {
+  display: block;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 4px 0;
+}
+
+/* ---------- Gráfico de barras (solo CSS) ---------- */
+.barra-fila {
+  display: grid;
+  grid-template-columns: 85px 1fr 80px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.barra {
+  height: 18px;
+  background: var(--pizarra);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Barra rayada: es un valor proyectado, no real */
+.barra-proyectada {
+  background: repeating-linear-gradient(45deg, #f07b3f 0 5px, #fce5d9 5px 10px);
+}
+
+/* ---------- Totales de una venta o compra ---------- */
+.totales {
+  width: 100%;
+  margin: 16px 0 16px auto;
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.totales .total-final {
+  border-top: 1px solid var(--borde);
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.miniatura {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---------- Recibo ---------- */
+.recibo {
+  max-width: 420px;
+  margin: 0 auto 20px;
+}
+
+.recibo .totales {
+  width: 100%;
+}
+
+.aviso-recibo {
+  padding: 8px;
+  border: 2px solid var(--texto);
+  text-align: center;
+  font-weight: bold;
+}
+
+.contenido .tarjeta {
+  padding: 14px;
+}
+
+/* ---------- Desde 601px: tablet pequeña ---------- */
+@media (min-width: 601px) {
+  .herramientas label {
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .indicadores {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+  }
+
+  .indicadores .valor {
+    font-size: 28px;
+  }
+
+  .barra-fila {
+    grid-template-columns: 130px 1fr 90px;
+    font-size: 14px;
+  }
+
+  .totales {
+    width: 280px;
+  }
+}
+
+/* ---------- Desde 901px: menú lateral fijo ---------- */
+@media (min-width: 901px) {
+  .panel {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+
+  .menu {
+    display: block;
+    height: 100vh;
+    padding: 18px 0;
+  }
+
+  .menu .menu-logo {
+    padding: 0 20px 18px;
+  }
+
+  .abrir-menu,
+  .boton-menu {
+    display: none;
+  }
+
+  .menu nav {
+    display: block;
+    margin-top: 0;
+  }
+
+  .barra-superior {
+    padding: 14px 24px;
+  }
+
+  .contenido main {
+    padding: 24px;
+  }
+
+  .contenido .tarjeta {
+    padding: 20px;
+  }
+}
+
+/* ---------- Desde 1201px: dos columnas ---------- */
+@media (min-width: 1201px) {
+  .dos-columnas {
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+  }
+
+  .mitades {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .dos-columnas .formulario {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+  .menu,
+  .barra-superior,
+  .no-imprimir {
+    display: none;
+  }
+
+  .panel {
+    display: block;
+  }
+
+  .contenido main {
+    padding: 0;
+  }
+
+  .contenido .tarjeta {
+    box-shadow: none;
+  }
+}
