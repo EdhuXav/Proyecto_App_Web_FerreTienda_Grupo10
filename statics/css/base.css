@@ -1,0 +1,282 @@
+/* ESTILOS COMUNES: se usan en la tienda y en el panel administrativo */
+
+/* Paleta de colores: para cambiar un color, basta con cambiarlo aquí */
+:root {
+  --crema: #f9f5eb;
+  --coral: #ea5455;
+  --naranja: #f07b3f;
+  --pizarra: #2d4059;
+  --marino: #002b5b;
+
+  /* Tonos claros de la misma paleta */
+  --coral-claro: #fbdddd;
+  --naranja-claro: #fce5d9;
+  --pizarra-claro: #e0e4e9;
+
+  --texto: var(--pizarra);
+  --borde: #d9d5ca;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* El JavaScript usa "hidden" para ocultar elementos */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--texto);
+  background: var(--crema);
+}
+
+a {
+  color: var(--marino);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2 {
+  color: var(--marino);
+}
+
+:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.ayuda {
+  color: var(--pizarra);
+  font-size: 13px;
+}
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0, 43, 91, 0.15);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--marino);
+  color: white;
+  font-size: 15px;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--pizarra);
+  text-decoration: none;
+}
+
+/* Botón principal de compra */
+.boton-comprar {
+  background: var(--naranja);
+  color: var(--marino);
+  font-weight: bold;
+}
+
+.boton-comprar:hover {
+  background: #f4955f;
+}
+
+.boton-claro {
+  background: var(--pizarra-claro);
+  color: var(--marino);
+}
+
+.boton-claro:hover {
+  background: #cbd2da;
+}
+
+.boton-rojo {
+  background: var(--coral-claro);
+  color: var(--marino);
+}
+
+.boton-rojo:hover {
+  background: #f6bcbc;
+}
+
+.boton-chico {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.boton-ancho {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.boton:disabled {
+  background: var(--pizarra-claro);
+  color: var(--pizarra);
+  cursor: not-allowed;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.formulario .completo {
+  grid-column: 1 / -1;
+}
+
+.formulario > .boton {
+  align-self: end;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  border: 1px solid #8b95a1;
+  border-radius: 5px;
+  background: white;
+  color: var(--texto);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  margin: 0 6px 0 0;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+th {
+  background: var(--crema);
+  color: var(--marino);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td .acciones {
+  flex-wrap: nowrap;
+}
+
+td input,
+td select {
+  min-width: 90px;
+  margin-top: 0;
+}
+
+/* ---------- Etiquetas de estado ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.etiqueta-verde {
+  background: var(--pizarra);
+  color: white;
+}
+
+.etiqueta-roja {
+  background: var(--coral-claro);
+  color: var(--marino);
+  border: 1px solid var(--coral);
+}
+
+.etiqueta-amarilla {
+  background: var(--naranja-claro);
+  color: var(--marino);
+  border: 1px solid var(--naranja);
+}
+
+.etiqueta-azul {
+  background: white;
+  color: var(--marino);
+  border: 1px solid var(--marino);
+}
+
+.etiqueta-gris {
+  background: var(--pizarra-claro);
+  color: var(--pizarra);
+}
+
+/* La tabla se desplaza dentro de su contenedor */
+.tabla-contenedor {
+  position: relative;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
