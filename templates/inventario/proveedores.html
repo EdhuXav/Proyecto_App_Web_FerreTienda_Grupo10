@@ -6,6 +6,7 @@
     <title>Proveedores | FerreTienda</title>
     <link rel="stylesheet" href="../../statics/css/base.css">
     <link rel="stylesheet" href="../../statics/css/admin.css">
+    <link rel="stylesheet" href="../../statics/css/api.css">
   </head>
   <body>
     <div class="panel">
@@ -173,8 +174,16 @@
               </form>
             </section>
           </div>
+          <section class="tarjeta" aria-labelledby="titulo-api">
+            <h2 id="titulo-api">Proveedores de ejemplo (API JSONPlaceholder)</h2>
+            <button type="button" class="boton" id="boton-api">Cargar proveedores</button>
+            <p class="ayuda" id="estado-api" role="status"></p>
+            <div class="tarjetas-api" id="tarjetas-api"></div>
+          </section>
         </main>
       </div>
     </div>
+    <script src="../../statics/js/buscador.js"></script>
+    <script src="../../statics/js/api.js"></script>
   </body>
 </html>
