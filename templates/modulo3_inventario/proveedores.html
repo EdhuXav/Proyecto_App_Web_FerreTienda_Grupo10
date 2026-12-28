@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proveedores | FerreTienda</title>
+    <link rel="stylesheet" href="../../statics/css/base.css">
+    <link rel="stylesheet" href="../../statics/css/admin.css">
+    <link rel="stylesheet" href="../../statics/css/api.css">
+  </head>
+  <body>
+    <div class="panel">
+      <!-- Menú lateral izquierdo -->
+      <aside class="menu">
+        <a class="menu-logo" href="../modulo6_reportes/dashboard.html">FerreTienda</a>
+        <input type="checkbox" class="abrir-menu" id="abrir-menu">
+        <label class="boton-menu" for="abrir-menu">Menú</label>
+        <nav>
+          <a href="../modulo6_reportes/dashboard.html">Dashboard</a>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Usuarios y configuración</summary>
+            <a href="../modulo1_usuarios/usuarios.html">Usuarios</a>
+            <a href="../modulo1_usuarios/sucursales.html">Sucursales y bodegas</a>
+            <a href="../modulo1_usuarios/iva.html">Tipos de IVA</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Productos y ofertas</summary>
+            <a href="../modulo2_productos/productos.html">Productos</a>
+            <a href="../modulo2_productos/categorias_marcas.html">Categorías y marcas</a>
+            <a href="../modulo2_productos/ofertas.html">Ofertas</a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details open>
+            <summary>Inventario y compras</summary>
+            <a href="../modulo3_inventario/stock.html">Stock</a>
+            <a href="../modulo3_inventario/kardex.html">Kardex</a>
+            <a href="../modulo3_inventario/movimientos.html">Ingresos, egresos y ajustes</a>
+            <a href="../modulo3_inventario/transferencias.html">Transferencias</a>
+            <a href="../modulo3_inventario/compras.html">Compras</a>
+            <a class="activo" aria-current="page" href="../modulo3_inventario/proveedores.html">
+              Proveedores (solo Administrador)
+            </a>
+          </details>
+
+          <!-- Visible para: Administrador, Bodeguero -->
+          <details>
+            <summary>Pedidos online</summary>
+            <a href="../modulo4_tienda/pedidos.html">Pedidos</a>
+            <a href="../modulo4_tienda/pagos_transferencia.html">Confirmar pagos (solo Administrador)</a>
+            <a href="../modulo4_tienda/zonas_envio.html">Zonas de envío (solo Administrador)</a>
+          </details>
+
+          <!-- Visible para: Administrador, Vendedor -->
+          <details>
+            <summary>Ventas</summary>
+            <a href="../modulo5_ventas/registrar_venta.html">Registrar venta</a>
+            <a href="../modulo5_ventas/historial_ventas.html">Historial de ventas</a>
+          </details>
+
+          <!-- Visible para: Administrador -->
+          <details>
+            <summary>Reportes</summary>
+            <a href="../modulo6_reportes/ventas.html">Ventas</a>
+            <a href="../modulo6_reportes/utilidad.html">Utilidad y rotación</a>
+            <a href="../modulo6_reportes/inventario_iva.html">Inventario e IVA</a>
+            <a href="../modulo6_reportes/proyeccion.html">Proyección</a>
+          </details>
+
+          <a href="../modulo4_tienda/inicio.html">Ver tienda</a>
+          <a href="../modulo1_usuarios/login.html">Cerrar sesión</a>
+        </nav>
+      </aside>
+
+      <!-- Contenido de la página -->
+      <div class="contenido">
+        <header class="barra-superior">
+          <h1>Proveedores</h1>
+          <span class="ayuda">Administrador</span>
+        </header>
+        <main>
+          <div class="dos-columnas">
+            <section class="tarjeta">
+              <div class="herramientas">
+                <label>
+                  Buscar
+                  <input type="search" id="buscador" placeholder="Nombre o RUC">
+                </label>
+              </div>
+              <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla de datos 1">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nombre</th>
+                      <th>RUC</th>
+                      <th>Teléfono</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="filtrable">
+                      <td>Distribuidora Andina</td>
+                      <td>0990000001001</td>
+                      <td>022000001</td>
+                      <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                      <td>
+                        <div class="acciones">
+                          <a class="boton boton-claro boton-chico" href="#formulario">Editar</a>
+                          <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="filtrable">
+                      <td>Importadora Volta</td>
+                      <td>0990000002001</td>
+                      <td>022000002</td>
+                      <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                      <td>
+                        <div class="acciones">
+                          <a class="boton boton-claro boton-chico" href="#formulario">Editar</a>
+                          <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr class="filtrable">
+                      <td>Pinturas ColorPro</td>
+                      <td>0990000003001</td>
+                      <td>022000003</td>
+                      <td><span class="etiqueta etiqueta-verde">Activo</span></td>
+                      <td>
+                        <div class="acciones">
+                          <a class="boton boton-claro boton-chico" href="#formulario">Editar</a>
+                          <button type="button" class="boton boton-chico boton-rojo">Desactivar</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p id="sin-resultados" hidden>No se encontraron resultados.</p>
+            </section>
+            <section class="tarjeta" id="formulario">
+              <h2>Crear o editar proveedor</h2>
+              <form class="formulario" method="post">
+                <label>
+                  Nombre
+                  <input type="text" name="nombre" required>
+                </label>
+                <label>
+                  RUC
+                  <input type="text" name="ruc" maxlength="13" required>
+                </label>
+                <label>
+                  Teléfono
+                  <input type="tel" name="telefono">
+                </label>
+                <label>
+                  Correo
+                  <input type="email" name="correo">
+                </label>
+                <label>
+                  Dirección
+                  <input type="text" name="direccion">
+                </label>
+                <div class="completo acciones">
+                  <button type="submit" class="boton">Guardar</button>
+                  <button type="reset" class="boton boton-claro">Limpiar</button>
+                </div>
+              </form>
+            </section>
+          </div>
+          <section class="tarjeta" aria-labelledby="titulo-api">
+            <h2 id="titulo-api">Proveedores de ejemplo (API JSONPlaceholder)</h2>
+            <button type="button" class="boton" id="boton-api">Cargar proveedores</button>
+            <p class="ayuda" id="estado-api" role="status"></p>
+            <div class="tarjetas-api" id="tarjetas-api"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="../../statics/js/buscador.js"></script>
+    <script src="../../statics/js/api.js"></script>
+  </body>
+</html>

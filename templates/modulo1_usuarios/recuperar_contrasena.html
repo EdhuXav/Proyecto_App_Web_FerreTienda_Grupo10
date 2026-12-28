@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña | FerreTienda</title>
+    <link rel="stylesheet" href="../../statics/css/base.css">
+    <link rel="stylesheet" href="../../statics/css/tienda.css">
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="tarjeta caja-acceso">
+        <h1>Recupera tu contraseña</h1>
+        <p>Escribe tu correo y te enviaremos un enlace para crear una nueva.</p>
+        <br>
+        <form method="post">
+          <label>
+            Correo electrónico
+            <input type="email" name="correo" required autocomplete="email">
+          </label>
+          <button type="submit" class="boton boton-ancho">Enviar enlace</button>
+        </form>
+        <a href="login.html">Volver a iniciar sesión</a>
+      </section>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+    <script src="../../statics/js/carrito.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | FerreTienda</title>
+    <link rel="stylesheet" href="../../statics/css/base.css">
+    <link rel="stylesheet" href="../../statics/css/tienda.css">
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="tarjeta caja-acceso">
+        <h1>Ingresa a tu cuenta</h1>
+        <form method="post">
+          <label>
+            Correo electrónico
+            <input type="email" name="correo" required autocomplete="email">
+          </label>
+          <label>
+            Contraseña
+            <input type="password" name="clave" required autocomplete="current-password">
+          </label>
+          <button type="submit" class="boton boton-ancho">Ingresar</button>
+        </form>
+        <p><a href="recuperar_contrasena.html">Olvidé mi contraseña</a></p>
+        <p>
+          ¿Eres nuevo?
+          <a href="registro.html">Crea tu cuenta</a>
+        </p>
+      </section>
+
+      <!-- Solo para la demostración: borrar cuando el servidor valide el usuario y su rol -->
+      <section class="tarjeta caja-acceso">
+        <h2>Entrar como (demostración)</h2>
+        <div class="acciones">
+          <a class="boton boton-claro" href="../modulo4_tienda/inicio.html">Cliente</a>
+          <a class="boton boton-claro" href="../modulo6_reportes/dashboard.html">Administrador</a>
+          <a class="boton boton-claro" href="../modulo5_ventas/registrar_venta.html">Vendedor</a>
+          <a class="boton boton-claro" href="../modulo3_inventario/stock.html">Bodeguero</a>
+          <a class="boton boton-claro" href="../modulo4_tienda/entregas.html">Repartidor</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+    <script src="../../statics/js/carrito.js"></script>
+  </body>
+</html>

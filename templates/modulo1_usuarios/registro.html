@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | FerreTienda</title>
+    <link rel="stylesheet" href="../../statics/css/base.css">
+    <link rel="stylesheet" href="../../statics/css/tienda.css">
+  </head>
+  <body>
+    <!-- Encabezado de la tienda -->
+    <header class="encabezado">
+      <div class="contenedor">
+        <div class="encabezado-fila">
+          <a class="logo" href="../modulo4_tienda/inicio.html">FerreTienda</a>
+          <nav>
+            <a href="../modulo4_tienda/catalogo.html">Productos</a>
+            <a href="../modulo4_tienda/catalogo.html?oferta=si">Ofertas</a>
+            <a href="../modulo4_tienda/mis_pedidos.html">Mis compras</a>
+            <a href="../modulo1_usuarios/mi_cuenta.html">Mi cuenta</a>
+            <a href="../modulo1_usuarios/registro.html">Crear cuenta</a>
+            <a href="../modulo1_usuarios/login.html">Ingresar</a>
+            <a href="../modulo4_tienda/carrito.html">
+              Carrito
+              <span class="contador" id="contador-carrito">0</span>
+            </a>
+          </nav>
+        </div>
+        <form class="barra-busqueda" action="../modulo4_tienda/catalogo.html">
+          <input type="search" name="q" placeholder="¿Qué necesitas para tu obra?" aria-label="Buscar productos">
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="contenedor">
+      <section class="tarjeta caja-mediana">
+        <h1>Crea tu cuenta</h1>
+        <form class="formulario" method="post">
+          <label>
+            Nombres
+            <input type="text" name="nombres" required>
+          </label>
+          <label>
+            Apellidos
+            <input type="text" name="apellidos" required>
+          </label>
+          <label>
+            Cédula
+            <input type="text" name="cedula" required maxlength="10" pattern="[0-9]{10}" inputmode="numeric" title="10 dígitos, sin guiones">
+          </label>
+          <label>
+            Teléfono
+            <input type="tel" name="telefono" required pattern="0[0-9]{8,9}" title="Empieza con 0 y tiene 9 o 10 dígitos">
+          </label>
+          <label class="completo">
+            Fecha de nacimiento
+            <input type="date" name="nacimiento" required max="2008-12-31">
+          </label>
+          <div class="completo">
+            <label>
+              Correo electrónico
+              <input type="email" name="correo" required>
+            </label>
+          </div>
+          <label>
+            Contraseña
+            <input type="password" name="clave" required minlength="8" autocomplete="new-password">
+          </label>
+          <label>
+            Repite la contraseña
+            <input type="password" name="clave2" required minlength="8" autocomplete="new-password">
+          </label>
+          <label class="completo">
+            <input type="checkbox" name="acepta_datos" required>
+            Acepto el tratamiento de mis datos personales para gestionar mis pedidos.
+          </label>
+          <div class="completo"><button type="submit" class="boton">Crear cuenta</button></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pie"><div class="contenedor">FerreTienda · Proyecto académico · Los precios incluyen IVA</div></footer>
+    <script src="../../statics/js/carrito.js"></script>
+  </body>
+</html>
